@@ -23,7 +23,7 @@ async function ProjectsLoader() {
 
 export default function Home() {
   return (
-    <div className="relative flex min-h-screen flex-col">
+    <div className="relative flex min-h-screen flex-col overflow-x-clip">
       <Navbar />
 
       <main className="mx-auto w-full max-w-4xl flex-1 space-y-20 px-4 py-8 sm:space-y-24 sm:px-6">

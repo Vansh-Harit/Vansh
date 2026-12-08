@@ -66,7 +66,7 @@ export function HeroSection({ avatarSrc }: HeroSectionProps) {
       {/* Dynamic React Bits Threads background (pauses when offscreen or reduced-motion) */}
       <div
         aria-hidden="true"
-        className="pointer-events-none absolute -inset-x-12 -top-12 -bottom-10 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_80%)]"
+        className="pointer-events-none absolute inset-x-0 -top-12 -bottom-10 -z-10 overflow-hidden [mask-image:radial-gradient(ellipse_at_center,black_45%,transparent_80%)] sm:-inset-x-12"
       >
         <Threads
           color={theme === "dark" ? "#b4b4c0" : "#3f3f46"}
