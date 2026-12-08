@@ -58,6 +58,7 @@ export function Navbar() {
       bgColor: isDark ? "#1c1c22" : "#dedee4",
       textColor: isDark ? "#f4f4f6" : "#0c0c0e",
       links: [
+        { label: "Resume", href: PROFILE.links.resume },
         { label: "GitHub", href: PROFILE.links.github },
         { label: "LinkedIn", href: PROFILE.links.linkedin },
         { label: "X", href: PROFILE.links.x },

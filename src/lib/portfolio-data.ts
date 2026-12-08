@@ -101,6 +101,7 @@ export const PROFILE = {
     linkedin: "https://www.linkedin.com/in/vansh-harit-5590512b2",
     x: "https://x.com/VansHx349",
     email: "mailto:vanshharit@gmail.com",
+    resume: "/Vansh-Harit-Resume.pdf",
   },
 } as const;
 

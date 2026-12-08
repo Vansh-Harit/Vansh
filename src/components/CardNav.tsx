@@ -487,6 +487,20 @@ const CardNav = ({
         </button>
       );
     }
+    if (target.href.startsWith('mailto:')) {
+      return (
+        <a href={target.href} {...props}>
+          {children}
+        </a>
+      );
+    }
+    if (/^https?:\/\//i.test(target.href) || target.href.toLowerCase().endsWith('.pdf')) {
+      return (
+        <a href={target.href} target="_blank" rel="noopener noreferrer" {...props}>
+          {children}
+        </a>
+      );
+    }
     return (
       <LinkComponent href={target.href} {...props}>
         {children}

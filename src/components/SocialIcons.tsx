@@ -1,4 +1,4 @@
-import { Mail } from "lucide-react";
+import { FileText, Mail } from "lucide-react";
 import { PROFILE } from "@/lib/portfolio-data";
 
 export function SocialIconLinks({ includeEmail = false }: { includeEmail?: boolean }) {
@@ -41,6 +41,17 @@ export function SocialIconLinks({ includeEmail = false }: { includeEmail?: boole
         <svg viewBox="0 0 24 24" fill="currentColor" className="h-3.5 w-3.5" aria-hidden="true">
           <path d="M18.901 1.153h3.68l-8.04 9.19L24 22.846h-7.406l-5.8-7.584-6.638 7.584H.474l8.6-9.83L0 1.154h7.594l5.243 6.932ZM17.61 20.644h2.039L6.486 3.24H4.298Z" />
         </svg>
+      </a>
+
+      <a
+        href={PROFILE.links.resume}
+        target="_blank"
+        rel="noopener noreferrer"
+        aria-label="Resume"
+        title="Resume (PDF)"
+        className="inline-flex h-10 w-10 items-center justify-center rounded-lg border border-border/80 bg-surface/60 text-muted-foreground transition-all duration-200 hover:-translate-y-0.5 hover:border-foreground/30 hover:text-foreground"
+      >
+        <FileText className="h-4 w-4" aria-hidden="true" />
       </a>
 
       {includeEmail && (
