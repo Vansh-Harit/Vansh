@@ -58,6 +58,7 @@ function buildKnowledgeChunks(): KnowledgeChunk[] {
       ],
       content: [
         `Email: ${PROFILE.email}`,
+        `Portfolio: ${PROFILE.siteUrl}`,
         `GitHub: ${PROFILE.links.github}`,
         `LinkedIn: ${PROFILE.links.linkedin}`,
         `X (Twitter): ${PROFILE.links.x}`,

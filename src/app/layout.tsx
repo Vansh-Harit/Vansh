@@ -15,11 +15,13 @@ const geistMono = Geist_Mono({
 });
 
 export const metadata: Metadata = {
+  metadataBase: new URL(PROFILE.siteUrl),
   title: `${PROFILE.name} — ${PROFILE.role}`,
   description: PROFILE.headline,
   openGraph: {
     title: `${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.headline,
+    url: PROFILE.siteUrl,
     type: "website",
   },
 };

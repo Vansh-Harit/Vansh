@@ -83,6 +83,7 @@ export const PROFILE = {
   role: "AI Engineer · Software Engineer",
   location: "Haryana, India",
   availability: "Open to AI & Software Engineering Internships",
+  siteUrl: "https://vansh.vanshharit.workers.dev",
   headline:
     "AI Engineer and full-stack Software Engineer building LLM workflows, graph analytics, and reliable backend systems.",
   bio: "Third-year Computer Science student (B.Tech, 2028) and Product Support & Testing Associate at OnePlay. I build agentic and AI-assisted applications, TypeScript/Next.js backends, and automated pipelines — debugging unfamiliar infrastructure end-to-end until it ships.",
