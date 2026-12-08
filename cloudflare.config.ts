@@ -6,7 +6,7 @@ const cache = await createWorkersCacheConfig();
 export default defineConfig({
   worker: defineWorker({
     ...cache,
-    name: "vansh-harit-portfolio",
+    name: "vansh",
     entrypoint: "vinext/server/fetch-handler",
     compatibilityDate: "2026-12-08",
     assets: {
