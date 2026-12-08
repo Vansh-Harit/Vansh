@@ -22,7 +22,20 @@ export const metadata: Metadata = {
     title: `${PROFILE.name} — ${PROFILE.role}`,
     description: PROFILE.headline,
     url: PROFILE.siteUrl,
+    siteName: PROFILE.name,
     type: "website",
+    images: [
+      {
+        url: PROFILE.avatarPath,
+        alt: `${PROFILE.name} — ${PROFILE.role}`,
+      },
+    ],
+  },
+  twitter: {
+    card: "summary_large_image",
+    title: `${PROFILE.name} — ${PROFILE.role}`,
+    description: PROFILE.headline,
+    images: [PROFILE.avatarPath],
   },
 };
 
