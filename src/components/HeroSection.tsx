@@ -16,16 +16,46 @@ const subscribeReducedMotion = (cb: () => void) => {
   return () => mq.removeEventListener("change", cb);
 };
 
+const emptySubscribe = () => () => {};
+
+const subscribeResize = (cb: () => void) => {
+  window.addEventListener("resize", cb);
+  return () => window.removeEventListener("resize", cb);
+};
+
 export function HeroSection({ avatarSrc }: HeroSectionProps) {
   const sectionRef = useRef<HTMLElement>(null);
   const [theme, setTheme] = useState<"dark" | "light">("dark");
   const [offscreen, setOffscreen] = useState(false);
+  const lowEndDevice = useSyncExternalStore(
+    emptySubscribe,
+    () => {
+      const nav = navigator as Navigator & {
+        deviceMemory?: number;
+        connection?: { saveData?: boolean };
+      };
+      const lowCores =
+        typeof nav.hardwareConcurrency === "number" &&
+        nav.hardwareConcurrency <= 4;
+      const lowRam =
+        typeof nav.deviceMemory === "number" && nav.deviceMemory <= 4;
+      return lowCores || lowRam || Boolean(nav.connection?.saveData);
+    },
+    () => false
+  );
+  const isMobile = useSyncExternalStore(
+    subscribeResize,
+    () =>
+      window.matchMedia("(pointer: coarse)").matches ||
+      window.innerWidth < 768,
+    () => false
+  );
   const prefersReducedMotion = useSyncExternalStore(
     subscribeReducedMotion,
     () => window.matchMedia("(prefers-reduced-motion: reduce)").matches,
     () => false
   );
-  const threadsPaused = prefersReducedMotion || offscreen;
+  const threadsPaused = prefersReducedMotion || offscreen || lowEndDevice;
 
   useEffect(() => {
     const syncTheme = () => {
@@ -75,8 +105,9 @@ export function HeroSection({ avatarSrc }: HeroSectionProps) {
           distance={0.15}
           speed={0.55}
           opacity={theme === "dark" ? 0.38 : 0.22}
+          lineCount={isMobile ? 20 : 36}
           paused={threadsPaused}
-          enableMouseInteraction={!threadsPaused}
+          enableMouseInteraction={!threadsPaused && !isMobile}
         />
       </div>
 
@@ -91,7 +122,7 @@ export function HeroSection({ avatarSrc }: HeroSectionProps) {
             contactText="Contact"
             avatarUrl={avatarSrc ?? undefined}
             showUserInfo
-            enableTilt
+            enableTilt={!lowEndDevice && !isMobile}
             theme={theme}
             onContactClick={handleContactClick}
             className="w-full max-w-[330px]"

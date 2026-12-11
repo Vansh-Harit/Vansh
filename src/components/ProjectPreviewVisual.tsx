@@ -12,7 +12,13 @@ export function ProjectPreviewVisual({
   if (image) {
     return (
       /* eslint-disable-next-line @next/next/no-img-element */
-      <img src={image} alt={`${name} preview`} className={className} />
+      <img
+        src={image}
+        alt={`${name} preview`}
+        loading="lazy"
+        decoding="async"
+        className={className}
+      />
     );
   }
 

@@ -57,12 +57,18 @@ const INJECTION_PATTERNS = [
 ];
 
 function getClientIp(req: NextRequest): string {
+  const cfIp = req.headers.get("cf-connecting-ip")?.trim();
+  if (cfIp) return cfIp;
+
+  const realIp = req.headers.get("x-real-ip")?.trim();
+  if (realIp) return realIp;
+
   const forwarded = req.headers.get("x-forwarded-for");
   if (forwarded) {
     const first = forwarded.split(",")[0]?.trim();
     if (first) return first;
   }
-  return req.headers.get("x-real-ip") ?? "unknown";
+  return "unknown";
 }
 
 function buildSystemPrompt(contextText: string): string {
@@ -115,6 +121,14 @@ export async function POST(req: NextRequest) {
         error: "Portfolio assistant is currently unavailable.",
       },
       { status: 503 }
+    );
+  }
+
+  const contentLength = Number(req.headers.get("content-length") ?? "0");
+  if (Number.isFinite(contentLength) && contentLength > 16_384) {
+    return NextResponse.json(
+      { error: "Request payload too large." },
+      { status: 413 }
     );
   }
 
@@ -178,7 +192,8 @@ export async function POST(req: NextRequest) {
             m !== null &&
             (m.role === "user" || m.role === "assistant") &&
             typeof m.content === "string" &&
-            m.content.trim().length > 0
+            m.content.trim().length > 0 &&
+            !INJECTION_PATTERNS.some((re) => re.test(m.content))
         )
         .slice(-MAX_HISTORY_TURNS)
         .map((m) => ({
